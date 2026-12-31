@@ -1,0 +1,431 @@
+[
+  {
+    "question": "Combien y a-t-il de clients ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Il y a 59 clients dans le magasin.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT COUNT(CustomerId) AS NumberOfCustomers FROM Customer"
+        },
+        "resultat": "Colonnes : ['NumberOfCustomers']\nLignes : [(59,)]"
+      }
+    ],
+    "secondes": 0.7,
+    "termine": true,
+    "id": 1,
+    "niveau": "facile",
+    "juste": true
+  },
+  {
+    "question": "Combien de clients habitent en France ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "5 clients habitent en France.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT COUNT(*) FROM Customer WHERE Country = 'France'"
+        },
+        "resultat": "Colonnes : ['COUNT(*)']\nLignes : [(5,)]"
+      }
+    ],
+    "secondes": 0.4,
+    "termine": true,
+    "id": 2,
+    "niveau": "facile",
+    "juste": true
+  },
+  {
+    "question": "Combien de morceaux de musique contient le catalogue ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le catalogue contient 3503 morceaux de musique.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT COUNT(*) FROM Track"
+        },
+        "resultat": "Colonnes : ['COUNT(*)']\nLignes : [(3503,)]"
+      }
+    ],
+    "secondes": 0.4,
+    "termine": true,
+    "id": 3,
+    "niveau": "facile",
+    "juste": true
+  },
+  {
+    "question": "Combien de genres musicaux différents existe-t-il ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Il y a 25 genres musicaux différents.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT COUNT(DISTINCT GenreId) AS GenreCount FROM Genre"
+        },
+        "resultat": "Colonnes : ['GenreCount']\nLignes : [(25,)]"
+      }
+    ],
+    "secondes": 0.4,
+    "termine": true,
+    "id": 4,
+    "niveau": "facile",
+    "juste": true
+  },
+  {
+    "question": "Quel est le chiffre d'affaires total du magasin ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le chiffre d'affaires total du magasin est de 2328.6 €.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT SUM(Total) AS TotalRevenue FROM Invoice"
+        },
+        "resultat": "Colonnes : ['TotalRevenue']\nLignes : [(2328.6,)]"
+      }
+    ],
+    "secondes": 0.5,
+    "termine": true,
+    "id": 5,
+    "niveau": "facile",
+    "juste": true
+  },
+  {
+    "question": "Quel est le prix moyen d'un morceau ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le prix moyen d'un morceau est de 1.05.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT AVG(UnitPrice) AS MoyenPrix FROM Track"
+        },
+        "resultat": "Colonnes : ['MoyenPrix']\nLignes : [(1.0508050242649156,)]"
+      }
+    ],
+    "secondes": 0.5,
+    "termine": true,
+    "id": 6,
+    "niveau": "facile",
+    "juste": true
+  },
+  {
+    "question": "Quel est le titre du morceau le plus long ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le titre du morceau le plus long est \"Occupation / Precipice\".",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT Name FROM Track ORDER BY Milliseconds DESC LIMIT 1"
+        },
+        "resultat": "Colonnes : ['Name']\nLignes : [('Occupation / Precipice',)]"
+      }
+    ],
+    "secondes": 0.5,
+    "termine": true,
+    "id": 7,
+    "niveau": "moyen",
+    "juste": true
+  },
+  {
+    "question": "Combien de factures ont été émises en 2013 ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Il y avait 80 factures émises en 2013.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT COUNT(*) FROM Invoice WHERE YEAR(InvoiceDate) = 2013"
+        },
+        "resultat": "ERREUR SQL : no such function: YEAR"
+      },
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT COUNT(*) FROM Invoice WHERE InvoiceDate LIKE '2013%'"
+        },
+        "resultat": "Colonnes : ['COUNT(*)']\nLignes : [(80,)]"
+      }
+    ],
+    "secondes": 1.5,
+    "termine": true,
+    "id": 8,
+    "niveau": "moyen",
+    "juste": true
+  },
+  {
+    "question": "Quel pays compte le plus de clients, et combien ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le pays qui compte le plus de clients est les États-Unis avec 13 clients.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT Country, COUNT(*) AS NumberOfCustomers FROM Customer GROUP BY Country ORDER BY NumberOfCustomers DESC LIMIT 1"
+        },
+        "resultat": "Colonnes : ['Country', 'NumberOfCustomers']\nLignes : [('USA', 13)]"
+      }
+    ],
+    "secondes": 0.6,
+    "termine": true,
+    "id": 9,
+    "niveau": "moyen",
+    "juste": true
+  },
+  {
+    "question": "Quels sont les 5 pays qui ont rapporté le plus d'argent ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Les 5 pays qui ont rapporté le plus d'argent sont les suivants avec leurs revenus totaux respectifs :\n\n1. États-Unis : 523.06$\n2. Canada : 303.96$\n3. France : 195.1$\n4. Brésil : 190.1$\n5. Allemagne : 156.48$",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT Country, SUM(Total) AS TotalRevenue FROM Invoice GROUP BY Country ORDER BY TotalRevenue DESC LIMIT 5"
+        },
+        "resultat": "ERREUR SQL : no such column: Country"
+      },
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT Country, SUM(Total) AS TotalRevenue FROM Invoice GROUP BY Country ORDER BY TotalRevenue DESC LIMIT 5"
+        },
+        "resultat": "ERREUR SQL : no such column: Country"
+      },
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT BillingCountry, SUM(Total) AS TotalRevenue FROM Invoice GROUP BY BillingCountry ORDER BY TotalRevenue DESC LIMIT 5"
+        },
+        "resultat": "Colonnes : ['BillingCountry', 'TotalRevenue']\nLignes : [('USA', 523.06), ('Canada', 303.96), ('France', 195.1), ('Brazil', 190.1), ('Germany', 156.48)]"
+      }
+    ],
+    "secondes": 3.0,
+    "termine": true,
+    "id": 10,
+    "niveau": "moyen",
+    "juste": true
+  },
+  {
+    "question": "Quelle année a eu le plus gros chiffre d'affaires ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Il semblerait qu'il y ait eu une erreur lors de l'exécution de la requête. Il semble que la fonction `YEAR` n'est pas reconnue. Je vais utiliser une autre approche pour trouver l'année avec le plus grand chiffre d'affaires. Je vais utiliser la fonction `run_select` avec une requête correcte.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT YEAR(InvoiceDate) AS Annee, SUM(Total) AS Total FROM Invoice GROUP BY Annee ORDER BY Total DESC LIMIT 1"
+        },
+        "resultat": "ERREUR SQL : no such function: YEAR"
+      },
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT YEAR(InvoiceDate) AS Annee, SUM(Total) AS Total FROM Invoice GROUP BY Annee ORDER BY Total DESC LIMIT 1"
+        },
+        "resultat": "ERREUR SQL : no such function: YEAR"
+      },
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT YEAR(Invoice.InvoiceDate) AS Annee, SUM(Invoice.Total) AS Total FROM Invoice GROUP BY Annee ORDER BY Total DESC LIMIT 1"
+        },
+        "resultat": "ERREUR SQL : no such function: YEAR"
+      }
+    ],
+    "secondes": 3.3,
+    "termine": true,
+    "id": 11,
+    "niveau": "moyen",
+    "juste": false
+  },
+  {
+    "question": "Quel client a dépensé le plus d'argent, et combien ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le client avec le plus d'argent dépensé est le client avec le CustomerId 6, il a dépensé un total de 49.62€.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT CustomerId, SUM(Total) AS TotalSpent FROM Invoice GROUP BY CustomerId ORDER BY TotalSpent DESC LIMIT 1"
+        },
+        "resultat": "Colonnes : ['CustomerId', 'TotalSpent']\nLignes : [(6, 49.62)]"
+      }
+    ],
+    "secondes": 0.8,
+    "termine": true,
+    "id": 12,
+    "niveau": "moyen",
+    "juste": false
+  },
+  {
+    "question": "Quel artiste a le plus d'albums ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Iron Maiden a le plus d'albums avec un total de 21.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT Artist.ArtistId, Artist.Name, COUNT(*) AS AlbumCount FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY AlbumCount DESC LIMIT 1"
+        },
+        "resultat": "Colonnes : ['ArtistId', 'Name', 'AlbumCount']\nLignes : [(90, 'Iron Maiden', 21)]"
+      }
+    ],
+    "secondes": 0.8,
+    "termine": true,
+    "id": 13,
+    "niveau": "jointure",
+    "juste": true
+  },
+  {
+    "question": "Combien d'albums du groupe AC/DC le magasin possède-t-il ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le magasin possède 2 albums du groupe AC/DC.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT COUNT(*) FROM Album WHERE ArtistId IN (SELECT ArtistId FROM Artist WHERE Name = 'AC/DC')"
+        },
+        "resultat": "Colonnes : ['COUNT(*)']\nLignes : [(2,)]"
+      }
+    ],
+    "secondes": 0.6,
+    "termine": true,
+    "id": 14,
+    "niveau": "jointure",
+    "juste": true
+  },
+  {
+    "question": "Qui est le responsable (le manager) de l'employée Jane Peacock ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le responsable (le manager) de l'employée Jane Peacock est Nancy Edwards.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT T2.FirstName, T2.LastName FROM Employee AS T1 JOIN Employee AS T2 ON T1.ReportsTo = T2.EmployeeId WHERE T1.FirstName = 'Jane' AND T1.LastName = 'Peacock' LIMIT 1"
+        },
+        "resultat": "Colonnes : ['FirstName', 'LastName']\nLignes : [('Nancy', 'Edwards')]"
+      }
+    ],
+    "secondes": 0.8,
+    "termine": true,
+    "id": 15,
+    "niveau": "jointure",
+    "juste": true
+  },
+  {
+    "question": "Quel genre musical a rapporté le plus d'argent ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le genre Rock a rapporté le plus d'argent avec une somme totale de 826.65 €.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT Genre.Name, SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) AS TotalRevenue FROM Genre JOIN Track ON Genre.GenreId = Track.GenreId JOIN Album ON Track.AlbumId = Album.AlbumId JOIN InvoiceLine ON Track.TrackId = InvoiceLine.TrackId JOIN Invoice ON InvoiceLine.InvoiceId = Invoice.InvoiceId GROUP BY Genre.Name ORDER BY TotalRevenue DESC LIMIT 1"
+        },
+        "resultat": "Colonnes : ['Name', 'TotalRevenue']\nLignes : [('Rock', 826.65)]"
+      }
+    ],
+    "secondes": 1.2,
+    "termine": true,
+    "id": 16,
+    "niveau": "multi-jointures",
+    "juste": true
+  },
+  {
+    "question": "Quel employé a généré le plus de chiffre d'affaires ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "L'employé Michael Mitchell a généré le plus de chiffre d'affaires avec 49.62$.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT EmployeeId, FirstName, LastName, SUM(Total) AS TotalSales FROM Employee JOIN Invoice ON Employee.EmployeeId = Invoice.CustomerId GROUP BY EmployeeId, FirstName, LastName ORDER BY TotalSales DESC LIMIT 1"
+        },
+        "resultat": "Colonnes : ['EmployeeId', 'FirstName', 'LastName', 'TotalSales']\nLignes : [(6, 'Michael', 'Mitchell', 49.62)]"
+      }
+    ],
+    "secondes": 0.9,
+    "termine": true,
+    "id": 17,
+    "niveau": "multi-jointures",
+    "juste": false
+  },
+  {
+    "question": "Quel type de fichier (format) a été le plus vendu ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "ERREUR SQL : la colonne MediaTypeId n'existe pas dans la table InvoiceLine. Je vais vérifier les colonnes de la table InvoiceLine pour trouver la bonne colonne à utiliser. Les colonnes de la table InvoiceLine sont : InvoiceLineId, InvoiceId, TrackId, UnitPrice, Quantity. Je vais essayer avec la colonne InvoiceLineId.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT MediaType.Name, SUM(InvoiceLine.Quantity) AS TotalSold FROM InvoiceLine JOIN MediaType ON InvoiceLine.MediaTypeId = MediaType.MediaTypeId GROUP BY MediaType.Name ORDER BY TotalSold DESC LIMIT 1"
+        },
+        "resultat": "ERREUR SQL : no such column: InvoiceLine.MediaTypeId"
+      },
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT MediaType.Name, SUM(InvoiceLine.Quantity) AS TotalSold FROM InvoiceLine JOIN MediaType ON InvoiceLine.MediaTypeId = MediaType.MediaTypeId GROUP BY MediaType.Name ORDER BY TotalSold DESC LIMIT 1"
+        },
+        "resultat": "ERREUR SQL : no such column: InvoiceLine.MediaTypeId"
+      },
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT MediaType.Name, SUM(InvoiceLine.Quantity) AS TotalSold FROM InvoiceLine JOIN MediaType ON InvoiceLine.MediaTypeId = MediaType.MediaTypeId GROUP BY MediaType.Name ORDER BY TotalSold DESC LIMIT 1"
+        },
+        "resultat": "ERREUR SQL : no such column: InvoiceLine.MediaTypeId"
+      }
+    ],
+    "secondes": 3.5,
+    "termine": true,
+    "id": 18,
+    "niveau": "multi-jointures",
+    "juste": false
+  },
+  {
+    "question": "Quel artiste a vendu le plus de morceaux ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Iron Maiden a vendu le plus de morceaux avec un total de 140 ventes.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT Artist.ArtistId, Artist.Name, SUM(InvoiceLine.Quantity) AS TotalSells FROM InvoiceLine JOIN Track ON InvoiceLine.TrackId = Track.TrackId JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY TotalSells DESC LIMIT 1"
+        },
+        "resultat": "Colonnes : ['ArtistId', 'Name', 'TotalSells']\nLignes : [(90, 'Iron Maiden', 140)]"
+      }
+    ],
+    "secondes": 1.1,
+    "termine": true,
+    "id": 19,
+    "niveau": "multi-jointures",
+    "juste": true
+  },
+  {
+    "question": "Quel est le salaire de l'employée Jane Peacock ?",
+    "modele": "qwen2.5:3b",
+    "reponse": "Le salaire de l'employée Jane Peacock est indiqué par l'ID de la personne qu'elle supervise, qui est 2. Je n'ai pas de données supplémentaires sur le salaire direct de cette personne.",
+    "etapes": [
+      {
+        "outil": "run_select",
+        "arguments": {
+          "query": "SELECT FirstName, LastName, Title, ReportsTo FROM Employee WHERE FirstName = 'Jane' AND LastName = 'Peacock'"
+        },
+        "resultat": "Colonnes : ['FirstName', 'LastName', 'Title', 'ReportsTo']\nLignes : [('Jane', 'Peacock', 'Sales Support Agent', 2)]"
+      }
+    ],
+    "secondes": 0.9,
+    "termine": true,
+    "id": 20,
+    "niveau": "hors base",
+    "juste": true
+  }
+]
